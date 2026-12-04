@@ -1,0 +1,17 @@
+name: Build pseyepy Windows Wheel
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --upgrade pip setuptools wheel cython numpy
+          python -m pip wheel --no-deps --no-build-isolation . -w dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pseyepy-win-cp312
+          path: dist/*.whl
